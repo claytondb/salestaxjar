@@ -257,7 +257,7 @@ export function buildFilingReminderEmail(params: FilingReminderParams): {
               </table>
 
               <p style="margin: 0 0 16px; color: #475569; font-size: 14px; line-height: 1.6;">
-                Once you've filed, mark this deadline as complete in Sails to keep your records up to date.
+                On your filing calendar, <strong>Prepare return</strong> shows the sales and the sales tax you collected for this period. Once you've filed, mark the return as filed to keep your records up to date.
               </p>
 
               <p style="margin: 0; color: #94a3b8; font-size: 12px; line-height: 1.6;">
@@ -297,7 +297,7 @@ Filing Details:
 
 View your filings: ${filingUrl}
 
-Once filed, mark this deadline as complete in Sails to keep your records current.
+On your filing calendar, "Prepare return" shows the sales and the sales tax you collected for this period. Once you've filed, mark the return as filed to keep your records up to date.
 
 —
 Sails · Sales Tax Made Breezy · ${APP_URL}
@@ -309,7 +309,7 @@ Manage notifications: ${APP_URL}/settings#notifications`;
 // ─── Several returns due the same day ─────────────────────────────────────────
 
 const REMINDER_FOOTNOTE_TEXT =
-  "You're getting this because you track these states in Sails. Due dates follow each state's published schedule for the filing frequency Sails assumes (usually quarterly); your state may have assigned you a different one, and a due date on a weekend or holiday usually moves to the next business day. Check amounts and deadlines with the state before you file.";
+  "You're getting this because you track these states in Sails. Due dates follow each state's published schedule for the filing frequency set for that state in Sails (the state's usual one unless you've changed it on the filing calendar), and a due date on a weekend or holiday usually moves to the next business day. Check amounts and deadlines with the state before you file.";
 const REMINDER_FOOTNOTE_HTML = `${REMINDER_FOOTNOTE_TEXT} <a href="${APP_URL}/settings#notifications" style="color: #10b981;">Manage email preferences</a>.`;
 
 function escapeHtml(value: string): string {
@@ -417,7 +417,7 @@ export function buildFilingReminderDigestEmail(params: FilingReminderDigestParam
                 </tr>
               </table>
               <p style="margin: 0 0 16px; color: #475569; font-size: 14px; line-height: 1.6;">
-                Once you've filed, mark each return as filed in Sails to keep your records up to date.
+                On your filing calendar, <strong>Prepare return</strong> shows the sales and the sales tax you collected for each return. Once you've filed, mark each one as filed to keep your records up to date.
               </p>
               <p style="margin: 0; color: #94a3b8; font-size: 12px; line-height: 1.6;">
                 ${REMINDER_FOOTNOTE_HTML}
@@ -450,7 +450,7 @@ ${lines.join('\n')}
 
 Open your filing calendar: ${filingUrl}
 
-Once you've filed, mark each return as filed in Sails to keep your records up to date.
+On your filing calendar, "Prepare return" shows the sales and the sales tax you collected for each return. Once you've filed, mark each one as filed to keep your records up to date.
 
 ${REMINDER_FOOTNOTE_TEXT}
 
